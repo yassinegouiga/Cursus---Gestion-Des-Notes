@@ -8,7 +8,7 @@ import java.util.List;
 
 public class ModuleDAO {
 
-    // 1. AJOUTER un module
+
     public void addModule(Module module) {
         String sql = "INSERT INTO modules (nom_module, coefficient) VALUES (?, ?)";
 

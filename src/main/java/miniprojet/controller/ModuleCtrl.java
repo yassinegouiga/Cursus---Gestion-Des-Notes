@@ -12,7 +12,6 @@ import java.util.Optional;
 
 public class ModuleCtrl {
 
-    // --- 1. Éléments de l'interface (Liés au FXML) ---
     @FXML private TableView<Module> tableModules;
     @FXML private TableColumn<Module, Integer> colId;
     @FXML private TableColumn<Module, String> colNom;
@@ -21,22 +20,17 @@ public class ModuleCtrl {
     @FXML private TextField txtNom;
     @FXML private TextField txtCoeff;
 
-    // --- 2. Données et DAO ---
     private ModuleDAO moduleDAO = new ModuleDAO();
     private ObservableList<Module> moduleList = FXCollections.observableArrayList();
 
-    // Variable pour se souvenir quel module on est en train de modifier
     private Module moduleSelectionne = null;
 
-    // --- 3. Initialisation ---
     @FXML
     public void initialize() {
-        // Configuration des colonnes
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNom.setCellValueFactory(new PropertyValueFactory<>("nomModule"));
         colCoeff.setCellValueFactory(new PropertyValueFactory<>("coefficient"));
 
-        // Chargement des données
         chargerDonnees();
     }
 
@@ -46,20 +40,15 @@ public class ModuleCtrl {
         tableModules.setItems(moduleList);
     }
 
-    // --- 4. Gestion du Clic sur le Tableau ---
     @FXML
     public void onTableClick() {
-        // On récupère la ligne cliquée
         moduleSelectionne = tableModules.getSelectionModel().getSelectedItem();
 
         if (moduleSelectionne != null) {
-            // On remplit le formulaire de droite avec les infos
             txtNom.setText(moduleSelectionne.getNomModule());
             txtCoeff.setText(String.valueOf(moduleSelectionne.getCoefficient()));
         }
     }
-
-    // --- 5. Actions des Boutons ---
 
     @FXML
     public void onBtnAjouterClick() {
@@ -68,13 +57,11 @@ public class ModuleCtrl {
         String nom = txtNom.getText();
         int coeff = Integer.parseInt(txtCoeff.getText());
 
-        // Création et sauvegarde
         Module m = new Module(nom, coeff);
         moduleDAO.addModule(m);
 
-        // Rafraîchissement
         chargerDonnees();
-        onBtnViderClick(); // On vide le formulaire après l'ajout
+        onBtnViderClick();
     }
 
     @FXML
@@ -85,11 +72,9 @@ public class ModuleCtrl {
         }
         if (!validerChamps()) return;
 
-        // Mise à jour de l'objet en mémoire
         moduleSelectionne.setNomModule(txtNom.getText());
         moduleSelectionne.setCoefficient(Integer.parseInt(txtCoeff.getText()));
 
-        // Mise à jour en BDD
         moduleDAO.updateModule(moduleSelectionne);
 
         chargerDonnees();
@@ -120,11 +105,9 @@ public class ModuleCtrl {
     public void onBtnViderClick() {
         txtNom.clear();
         txtCoeff.clear();
-        moduleSelectionne = null; // On "oublie" la sélection
-        tableModules.getSelectionModel().clearSelection(); // On désélectionne visuellement
+        moduleSelectionne = null;
+        tableModules.getSelectionModel().clearSelection();
     }
-
-    // --- 6. Méthodes utilitaires ---
 
     private boolean validerChamps() {
         if (txtNom.getText().isEmpty() || txtCoeff.getText().isEmpty()) {

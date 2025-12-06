@@ -23,9 +23,7 @@ public class Note {
         this.noteExam = noteExam;
         this.nomEtudiant = nomEtudiant;
         this.nomModule = nomModule;
-        this.cneEtudiant = cneEtudiant; // <--- ADD THIS
-
-        // CRITICAL: Ensure average is calculated if it comes as 0 from DB
+        this.cneEtudiant = cneEtudiant;
         if (moyenneModule == 0) {
             calculerMoyenne();
         } else {

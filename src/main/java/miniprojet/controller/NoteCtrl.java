@@ -12,11 +12,10 @@ import miniprojet.model.Note;
 
 public class NoteCtrl {
 
-    // --- 1. FXML Elements ---
     @FXML private ComboBox<Module> comboModule;
 
     @FXML private TableView<Note> tableNotes;
-    @FXML private TableColumn<Note, String> colCne;     // <--- New Column
+    @FXML private TableColumn<Note, String> colCne;
     @FXML private TableColumn<Note, String> colNom;
     @FXML private TableColumn<Note, String> colPrenom;
     @FXML private TableColumn<Note, Double> colCC;
@@ -29,31 +28,25 @@ public class NoteCtrl {
     @FXML private TextField txtTP;
     @FXML private TextField txtExam;
 
-    // --- 2. Data Access Objects ---
     private ModuleDAO moduleDAO = new ModuleDAO();
     private NoteDAO noteDAO = new NoteDAO();
 
     private ObservableList<Note> listeNotes = FXCollections.observableArrayList();
     private Note noteSelectionnee = null;
 
-    // --- 3. Initialization ---
     @FXML
     public void initialize() {
-        // Configure columns to match Note.java getters
-        colCne.setCellValueFactory(new PropertyValueFactory<>("cneEtudiant")); // Matches getCneEtudiant()
+        colCne.setCellValueFactory(new PropertyValueFactory<>("cneEtudiant"));
         colNom.setCellValueFactory(new PropertyValueFactory<>("nomEtudiant"));
-        colPrenom.setCellValueFactory(new PropertyValueFactory<>("nomEtudiant")); // Or separate if you splitted name/surname
+        colPrenom.setCellValueFactory(new PropertyValueFactory<>("nomEtudiant"));
 
         colCC.setCellValueFactory(new PropertyValueFactory<>("noteCC"));
         colTP.setCellValueFactory(new PropertyValueFactory<>("noteTP"));
         colExam.setCellValueFactory(new PropertyValueFactory<>("noteExam"));
         colMoyenne.setCellValueFactory(new PropertyValueFactory<>("moyenneModule"));
 
-        // Populate Module Dropdown
         comboModule.getItems().addAll(moduleDAO.getAllModules());
     }
-
-    // --- 4. Actions ---
 
     @FXML
     public void onModuleSelect() {
@@ -65,7 +58,6 @@ public class NoteCtrl {
 
     private void chargerTableau(int moduleId) {
         listeNotes.clear();
-        // Uses the DAO method that does the LEFT JOIN
         listeNotes.addAll(noteDAO.getNotesForGrille(moduleId));
         tableNotes.setItems(listeNotes);
     }
@@ -75,10 +67,8 @@ public class NoteCtrl {
         noteSelectionnee = tableNotes.getSelectionModel().getSelectedItem();
 
         if (noteSelectionnee != null) {
-            // Show name in the sidebar
             lblEtudiant.setText(noteSelectionnee.getNomEtudiant());
 
-            // Fill inputs (default to 0.0 if empty)
             txtCC.setText(String.valueOf(noteSelectionnee.getNoteCC()));
             txtTP.setText(String.valueOf(noteSelectionnee.getNoteTP()));
             txtExam.setText(String.valueOf(noteSelectionnee.getNoteExam()));
@@ -93,40 +83,33 @@ public class NoteCtrl {
         }
 
         try {
-            // 1. Get values from TextFields
             double cc = Double.parseDouble(txtCC.getText());
             double tp = Double.parseDouble(txtTP.getText());
             double exam = Double.parseDouble(txtExam.getText());
 
-            // Check range 0-20
             if (cc < 0 || cc > 20 || tp < 0 || tp > 20 || exam < 0 || exam > 20) {
                 alerte("Attention", "Les notes doivent être comprises entre 0 et 20.");
                 return;
             }
 
-            // 2. Create updated Note object
-            // THIS FIXES YOUR RED ERROR: We pass ALL arguments including the CNE
             Note noteAJour = new Note(
-                    noteSelectionnee.getId(),        // Keep ID
+                    noteSelectionnee.getId(),
                     noteSelectionnee.getEtudiantId(),
                     noteSelectionnee.getModuleId(),
-                    cc, tp, exam,                    // New grades
-                    0.0,                             // Moyenne (recalculated below)
+                    cc, tp, exam,
+                    0.0,
                     noteSelectionnee.getNomEtudiant(),
-                    "",                              // Module Name (optional here)
-                    noteSelectionnee.getCneEtudiant() // <--- PASSING THE CNE
+                    "",
+                    noteSelectionnee.getCneEtudiant()
             );
 
-            noteAJour.calculerMoyenne(); // Recalculate average immediately
+            noteAJour.calculerMoyenne();
 
-            // 3. Save to DB
             noteDAO.saveOrUpdate(noteAJour);
 
-            // 4. Refresh Table
             Module m = comboModule.getValue();
             chargerTableau(m.getId());
 
-            // Clear inputs
             lblEtudiant.setText("Saved!");
 
         } catch (NumberFormatException e) {

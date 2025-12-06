@@ -7,20 +7,18 @@ import java.util.List;
 
 public class EtudiantDAO {
 
-    // 1. AJOUTER UN ÉTUDIANT
     public void addEtudiant(Etudiant etudiant) {
         String sql = "INSERT INTO etudiants (nom, prenom, cne, date_naissance) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = BdCon.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            System.out.println("Tentative d'ajout : " + etudiant.getNom()); // Debug
+            System.out.println("Tentative d'ajout : " + etudiant.getNom());
 
             pstmt.setString(1, etudiant.getNom());
             pstmt.setString(2, etudiant.getPrenom());
             pstmt.setString(3, etudiant.getCne());
 
-            // Gestion sécurisée de la date
             if (etudiant.getDateNaissance() != null) {
                 pstmt.setDate(4, Date.valueOf(etudiant.getDateNaissance()));
             } else {
@@ -36,7 +34,7 @@ public class EtudiantDAO {
         }
     }
 
-    // 2. RÉCUPÉRER TOUS LES ÉTUDIANTS
+
     public List<Etudiant> getAllEtudiants() {
         List<Etudiant> liste = new ArrayList<>();
         String sql = "SELECT * FROM etudiants";
@@ -46,7 +44,7 @@ public class EtudiantDAO {
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
-                // Conversion sécurisée de SQL Date vers Java LocalDate
+
                 Date sqlDate = rs.getDate("date_naissance");
                 java.time.LocalDate localDate = (sqlDate != null) ? sqlDate.toLocalDate() : null;
 
@@ -92,7 +90,7 @@ public class EtudiantDAO {
         }
     }
 
-    // 4. SUPPRIMER UN ÉTUDIANT
+
     public void deleteEtudiant(int id) {
         String sql = "DELETE FROM etudiants WHERE id = ?";
 

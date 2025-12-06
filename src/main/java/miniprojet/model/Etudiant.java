@@ -9,7 +9,7 @@ public class Etudiant {
     private String cne;
     private LocalDate dateNaissance; // New Field
 
-    // Updated Constructor
+
     public Etudiant(int id, String nom, String prenom, String cne, LocalDate dateNaissance) {
         this.id = id;
         this.nom = nom;
@@ -18,7 +18,7 @@ public class Etudiant {
         this.dateNaissance = dateNaissance;
     }
 
-    // Getters and Setters
+
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 

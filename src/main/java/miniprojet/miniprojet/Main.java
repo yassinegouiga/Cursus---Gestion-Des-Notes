@@ -13,19 +13,15 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         try {
-            // CHARGEMENT DU FXML PRINCIPAL
-            // Le chemin doit commencer par "/" et suivre votre structure 'resources'
-            // D'après votre image : resources > miniprojet > miniprojet > MainView.fxml
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/miniprojet/miniprojet/MainView.fxml"));
 
             Parent root = loader.load();
             Scene scene = new Scene(root);
 
-            // TITRE ET AFFICHAGE
             primaryStage.setTitle("Cursus - Gestion Scolaire");
             primaryStage.setScene(scene);
 
-            // Optionnel : Empêcher la fenêtre d'être trop petite
             primaryStage.setMinWidth(900);
             primaryStage.setMinHeight(600);
 

@@ -7,11 +7,9 @@ import java.util.List;
 
 public class NoteDAO {
 
-    // 1. method to GET notes for the grid (The one you are using in NoteView)
     public List<Note> getNotesForGrille(int moduleId) {
         List<Note> liste = new ArrayList<>();
 
-        // We select e.cne here to display it
         String sql = "SELECT e.id as e_id, e.cne, e.nom, e.prenom, n.id as n_id, n.note_cc, n.note_tp, n.note_examen, n.moyenne_module " +
                 "FROM etudiants e " +
                 "LEFT JOIN notes n ON e.id = n.etudiant_id AND n.module_id = ?";
@@ -23,21 +21,21 @@ public class NoteDAO {
             ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {
-                // We create the Note object using the constructor updated with CNE
+
                 Note n = new Note(
-                        rs.getInt("n_id"),       // ID of the note (0 if null)
-                        rs.getInt("e_id"),       // ID of the student
-                        moduleId,                // ID of the module
+                        rs.getInt("n_id"),
+                        rs.getInt("e_id"),
+                        moduleId,
                         rs.getDouble("note_cc"),
                         rs.getDouble("note_tp"),
                         rs.getDouble("note_examen"),
                         rs.getDouble("moyenne_module"),
-                        rs.getString("nom") + " " + rs.getString("prenom"), // Full Name
-                        "", // Module name (not strictly needed here as we selected it)
-                        rs.getString("cne") // <--- HERE IS THE CNE
+                        rs.getString("nom") + " " + rs.getString("prenom"),
+                        "",
+                        rs.getString("cne")
                 );
 
-                // Safety: calculate average if it wasn't stored properly
+
                 n.calculerMoyenne();
 
                 liste.add(n);
@@ -50,7 +48,7 @@ public class NoteDAO {
         return liste;
     }
 
-    // 2. Smart method to SAVE or UPDATE
+
     public void saveOrUpdate(Note note) {
         if (note.getId() > 0) {
             updateNote(note);
@@ -59,7 +57,7 @@ public class NoteDAO {
         }
     }
 
-    // 3. Helper: INSERT (New Note)
+
     public void addNote(Note note) {
         String sql = "INSERT INTO notes (etudiant_id, module_id, note_cc, note_tp, note_examen, moyenne_module) VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -81,7 +79,7 @@ public class NoteDAO {
         }
     }
 
-    // 4. Helper: UPDATE (Existing Note)
+
     public void updateNote(Note note) {
         String sql = "UPDATE notes SET note_cc=?, note_tp=?, note_examen=?, moyenne_module=? WHERE id=?";
 

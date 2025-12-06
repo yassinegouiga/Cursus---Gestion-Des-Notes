@@ -21,9 +21,8 @@ public class MainCtrl {
     @FXML private BorderPane centerPane;
     @FXML private VBox sideMenu;
     @FXML private Label lblTitre;
-    @FXML private Label lblLogo; // The "EduTrack" text
+    @FXML private Label lblLogo;
 
-    // Buttons
     @FXML private Button btnDashboard;
     @FXML private Button btnEtudiants;
     @FXML private Button btnModules;
@@ -38,33 +37,26 @@ public class MainCtrl {
         chargerPage("TableauDeBordView");
         updateActiveButton(btnDashboard);
 
-        // CSS Trick: Hide the horizontal scrollbar if text gets cut off
         sideMenu.setStyle("-fx-background-color: #2D3447;");
     }
 
-    // --- NEW: WIDTH ANIMATION (Gemini Style) ---
     @FXML
     public void onBtnMenuClick() {
         Timeline timeline = new Timeline();
 
         if (isMenuOpen) {
-            // CLOSE MENU: Shrink Width 240 -> 65 (Small Blue Block)
-            // 1. Hide the Logo immediately so it doesn't look ugly
             lblLogo.setVisible(false);
 
-            // 2. Animate Width
             KeyValue kv = new KeyValue(sideMenu.prefWidthProperty(), 65);
             KeyFrame kf = new KeyFrame(Duration.millis(300), kv);
             timeline.getKeyFrames().add(kf);
 
             isMenuOpen = false;
         } else {
-            // OPEN MENU: Expand Width 65 -> 240
             KeyValue kv = new KeyValue(sideMenu.prefWidthProperty(), 240);
             KeyFrame kf = new KeyFrame(Duration.millis(300), kv);
             timeline.getKeyFrames().add(kf);
 
-            // Show Logo again after animation finishes
             timeline.setOnFinished(e -> lblLogo.setVisible(true));
 
             isMenuOpen = true;
@@ -72,7 +64,6 @@ public class MainCtrl {
         timeline.play();
     }
 
-    // --- Navigation Logic ---
     @FXML public void onBtnDashboardClick() { navigate("TableauDeBordView", "Tableau de bord", btnDashboard); }
     @FXML public void onBtnEtudiantsClick() { navigate("EtudiantView", "Gestion des Étudiants", btnEtudiants); }
     @FXML public void onBtnModulesClick() { navigate("ModuleView", "Gestion des Modules", btnModules); }
