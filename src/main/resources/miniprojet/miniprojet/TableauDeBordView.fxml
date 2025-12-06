@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="500.0" prefWidth="888.0" spacing="30.0" style="-fx-background-color: #f4f4f4;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="miniprojet.controller.TableauDeBordCtrl">
+
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+
+    <children>
+        <Label textFill="#2d3447">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+
+        <HBox spacing="30.0">
+            <VBox fx:id="cardEtudiants" prefHeight="160.0" prefWidth="240.0" style="-fx-background-color: #4A90E2; -fx-background-radius: 15;" styleClass="dashboard-card">
+                <children>
+                    <Label text="👥 Total Étudiants" textFill="WHITE"><font><Font size="18.0" /></font></Label>
+                    <Label fx:id="lblTotalEtudiants" text="--" textFill="WHITE">
+                        <font><Font name="System Bold" size="48.0" /></font>
+                    </Label>
+                </children>
+                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+            </VBox>
+
+            <VBox fx:id="cardModules" prefHeight="160.0" prefWidth="240.0" style="-fx-background-color: #50C878; -fx-background-radius: 15;" styleClass="dashboard-card">
+                <children>
+                    <Label text="📘 Total Modules" textFill="WHITE"><font><Font size="18.0" /></font></Label>
+                    <Label fx:id="lblTotalModules" text="--" textFill="WHITE">
+                        <font><Font name="System Bold" size="48.0" /></font>
+                    </Label>
+                </children>
+                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+            </VBox>
+
+            <VBox fx:id="cardMeilleure" prefHeight="160.0" prefWidth="260.0" style="-fx-background-color: #F5A623; -fx-background-radius: 15;" styleClass="dashboard-card">
+                <children>
+                    <Label text="🏆 Meilleure Note" textFill="WHITE"><font><Font size="18.0" /></font></Label>
+                    <Label fx:id="lblMeilleureNote" text="--" textFill="WHITE">
+                        <font><Font name="System Bold" size="48.0" /></font>
+                    </Label>
+                    <Label fx:id="lblMeilleurEtudiant" text="--" textFill="WHITE" wrapText="true">
+                        <font><Font size="14.0" /></font>
+                    </Label>
+                </children>
+                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+            </VBox>
+        </HBox>
+    </children>
+</VBox>

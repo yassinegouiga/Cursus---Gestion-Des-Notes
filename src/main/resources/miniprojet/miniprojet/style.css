@@ -1,0 +1,170 @@
+/* =================================================================
+   1. GLOBAL VARIABLES & FONTS
+   ================================================================= */
+.root {
+    -fx-font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    -fx-background-color: #F4F6F8; /* Soft grey-blue background */
+    -fx-font-size: 14px;
+}
+
+/* =================================================================
+   2. SIDEBAR MENU (Gemini Style - KEPT SAME)
+   ================================================================= */
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B0B3B8;
+    -fx-cursor: hand;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-padding: 12 0 12 25;
+    -fx-border-width: 0 0 0 0;
+    -fx-background-radius: 0 30 30 0;
+    -fx-margin: 0 10 0 0;
+}
+
+.menu-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+}
+
+.menu-btn-active {
+    -fx-background-color: rgba(74, 144, 226, 0.2);
+    -fx-text-fill: #4A90E2;
+    -fx-border-color: #4A90E2;
+    -fx-border-width: 0 0 0 4;
+}
+
+/* =================================================================
+   3. DASHBOARD CARDS (KEPT SAME)
+   ================================================================= */
+.dashboard-card {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-cursor: hand;
+}
+.dashboard-card:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 15, 0, 0, 8);
+}
+
+/* =================================================================
+   4. DATA TABLE (REDESIGNED - Solid & Striped)
+   ================================================================= */
+.table-view {
+    -fx-background-color: white; /* Solid white background */
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #D1D5DB; /* Light grey border around the whole table */
+    -fx-border-width: 1px;
+    /* Nice shadow to make it pop */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);
+}
+
+/* The Header Background */
+.table-view .column-header-background {
+    -fx-background-color: #F8F9FA; /* Light Grey Header */
+    -fx-background-radius: 8px 8px 0 0; /* Rounded top corners only */
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #E0E0E0;
+}
+
+/* The Individual Column Headers */
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45px; /* Height */
+    -fx-padding: 0 10 0 10;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #495057; /* Dark Grey text */
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* The Rows (Cells) */
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-padding: 5;
+}
+
+/* Alternating Rows (Striping) for better readability */
+.table-row-cell:odd {
+    -fx-background-color: #F8F9FA; /* Very light grey for odd rows */
+}
+
+/* Hover Effect */
+.table-row-cell:hover {
+    -fx-background-color: #E8F0FE; /* Light Blue when hovering */
+    -fx-cursor: hand;
+}
+
+/* Selected Row */
+.table-row-cell:selected {
+    -fx-background-color: #4A90E2; /* Brand Blue when selected */
+    -fx-text-background-color: white; /* White text when selected */
+}
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+/* Vertical Lines between columns (Optional - remove if you want cleaner look) */
+.table-view .table-cell {
+    -fx-border-color: transparent #F0F0F0 transparent transparent;
+    -fx-padding: 0 10 0 10; /* Spacing inside cells */
+}
+
+/* Remove the empty corner square */
+.table-view .corner {
+    -fx-background-color: #F8F9FA;
+}
+
+/* =================================================================
+   5. FORMS & INPUTS (KEPT SAME)
+   ================================================================= */
+.text-field, .combo-box, .date-picker .text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #CED4DA;
+    -fx-border-radius: 6px;
+    -fx-padding: 8;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #4A90E2;
+    -fx-effect: dropshadow(three-pass-box, rgba(74, 144, 226, 0.2), 5, 0, 0, 0);
+}
+
+/* =================================================================
+   6. ACTION BUTTONS (KEPT SAME)
+   ================================================================= */
+.button {
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 0, 1);
+    -fx-padding: 8 20 8 20;
+}
+.button:hover {
+    -fx-opacity: 0.9;
+    -fx-translate-y: -1;
+}
+.button:pressed {
+    -fx-translate-y: 1;
+}
+
+/* =================================================================
+   7. SCROLLBARS (KEPT SAME)
+   ================================================================= */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #D1D5DB;
+    -fx-background-radius: 2em;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #A0A4A8;
+}
